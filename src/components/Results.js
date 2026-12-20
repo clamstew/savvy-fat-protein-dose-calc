@@ -54,12 +54,25 @@ const OutputValue = styled.span({
   fontWeight: 800,
 });
 
+/**
+ * Displays derived Warsaw / Pankowska fat–protein bolus results.
+ *
+ * Props (see `src/business-logic.js` for formulas and units):
+ * - fatProteinUnit — total kilocalories from fat + protein (raw FPU energy)
+ * - ckal — 100-kcal Fat–Protein Units (FPU count)
+ * - carbConversion — carbohydrate-equivalent grams
+ * - insulinDose — rapid-acting insulin units for the fat/protein portion
+ * - duration — suggested extended-bolus length in hours
+ *
+ * Visible labels ("FPU", "ckal", etc.) are intentionally unchanged; clarifying
+ * UI copy is out of scope for issue #2 (comments/docs only).
+ */
 export const ResultsViewer = ({
   darkMode,
   hasRunOnce,
   allInputsHaveData,
   clearInputs,
-  // derived values
+  // derived values (terminology spelled out in the JSDoc above)
   fatProteinUnit,
   ckal,
   carbConversion,
@@ -71,18 +84,23 @@ export const ResultsViewer = ({
       hasRunOnce={hasRunOnce}
       allInputsHaveData={allInputsHaveData}
     >
+      {/* FPU: total kcal from fat (9 kcal/g) + protein (4 kcal/g) */}
       <OutputText darkMode={darkMode}>
         FPU<OutputValue>{fatProteinUnit}</OutputValue>
       </OutputText>
+      {/* ckal: Fat–Protein Units as 100-kcal blocks (Warsaw / Pankowska) */}
       <OutputText darkMode={darkMode}>
         ckal<OutputValue>{ckal}</OutputValue>
       </OutputText>
+      {/* Carbohydrate-equivalent grams (10 g per 100 kcal FPU) */}
       <OutputText darkMode={darkMode}>
         Carb conversion<OutputValue>{carbConversion}</OutputValue>
       </OutputText>
+      {/* Rapid-acting insulin dose in units (carbConversion / ICR) */}
       <OutputText darkMode={darkMode}>
         Insulin Dose<OutputValue>{insulinDose}</OutputValue>
       </OutputText>
+      {/* Extended-bolus duration in hours, tiered by ckal */}
       <OutputText darkMode={darkMode}>
         Duration<OutputValue>{duration}</OutputValue>
       </OutputText>

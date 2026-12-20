@@ -93,9 +93,10 @@ function App() {
   // Input Refs
   const fatInput = useRef(null);
   const proteinInput = useRef(null);
+  // ICR = Insulin-to-Carb Ratio (grams of carbohydrate covered by 1 unit of insulin)
   const icrInput = useRef(null);
 
-  // State
+  // State — fat/protein in grams; icr is the Insulin-to-Carb Ratio
   const [fat, setFat] = useState("");
   const [protein, setProtein] = useState("");
   const [icr, setIcr] = useState("");
@@ -106,7 +107,12 @@ function App() {
     hasRunOnce = true;
   }
 
-  // calculate output
+  // Warsaw / Pankowska fat–protein extended-bolus pipeline (see business-logic.js):
+  // fatProteinUnit = total kcal from fat (9 kcal/g) + protein (4 kcal/g)
+  // ckal           = 100-kcal Fat–Protein Units (FPU count)
+  // carbConversion = carbohydrate-equivalent grams
+  // insulinDose    = rapid-acting insulin units (carbConversion / ICR)
+  // duration       = suggested extended-bolus length in hours
   const fatProteinUnit = calcFatProteinUnit(fat, protein);
   const ckal = calcCKal(fatProteinUnit);
   const carbConversion = calcCarbConversion(fatProteinUnit);
@@ -156,6 +162,7 @@ function App() {
               labelText={`Protein`}
             />
           </InputWrapper>
+          {/* Label "ICR" = Insulin-to-Carb Ratio; UI copy left unchanged (see #2). */}
           <InputWrapper>
             <MdInput
               id={"icr"}
